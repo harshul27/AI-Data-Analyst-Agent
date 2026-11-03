@@ -1,0 +1,19 @@
+date,comp,opponent,venue,final,minute,score_before_roma_first,roma_gk,note
+2026-09-05,SerieA,Atalanta,H,2-1 W,47,0-0,Svilar,Ederson
+2026-09-10,UCL,Fenerbahce,A,1-1 D,48,1-0,Svilar,Archie Brown (Greenwood assist)
+2026-09-19,SerieA,Inter,H,2-2 D,47,2-0,Svilar,Lautaro 51s after restart; poor transition
+2026-09-19,SerieA,Inter,H,2-2 D,79,2-1,Svilar,Lautaro
+2026-10-14,UCL,Real Madrid,H,3-4 L,25,1-0,Gollini,Mbappe
+2026-10-14,UCL,Real Madrid,H,3-4 L,82,3-1,Gollini,Espi; corner sequence
+2026-10-14,UCL,Real Madrid,H,3-4 L,85,3-2,Gollini,Endrick header from Guler corner
+2026-10-14,UCL,Real Madrid,H,3-4 L,90,3-3,Gollini,Rudiger (Guler delivery)
+2026-10-24,SerieA,Napoli,A,3-3 D,28,0-0,Gollini,Anguissa
+2026-10-24,SerieA,Napoli,A,3-3 D,48,0-1,Gollini,McTominay header from cross
+2026-10-24,SerieA,Napoli,A,3-3 D,83,2-2,Gollini,McTominay
+2026-10-27,SerieA,Cagliari,H,4-2 W,10,0-0,Gollini,Nzola pen
+2026-10-27,SerieA,Cagliari,H,4-2 W,81,2-1,Gollini,D. Maldini
+2026-10-31,SerieA,Udinese,A,5-2 W,50,4-0,Gollini,Zaniolo
+2026-10-31,SerieA,Udinese,A,5-2 W,78,4-1,Gollini,Palma
+2026-11-03,UCL,Man United,A,2-3 L,58,2-0,Vasquez,Fernandes pen (retaken)
+2026-11-03,UCL,Man United,A,2-3 L,83,2-1,Vasquez,Cunha after Balerdi miskick
+2026-11-03,UCL,Man United,A,2-3 L,86,2-2,Vasquez,Cunha near post
