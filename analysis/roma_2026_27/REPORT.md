@@ -1,6 +1,19 @@
 # AS Roma 2026/27: matches where Roma led and failed to win
 
-Data runs to 3 Nov 2026: 14 matches (10 in Serie A, 4 in the Champions League). The data is in `goals_conceded.csv` and the counts come from `analyze.py`.
+**Updated to 19 December (22 matches). The visual feature is `feature.html`, built by `build_feature.py` from `matches.csv` and `goals_conceded.csv`.**
+
+## Update: what changed after 3 November
+- A fifth match joins the list: PSG 2-2 Roma (25 Nov). Roma led from 5' to 31'.
+- Headline: Roma won 10 of 10 matches they led against non-Champions League sides, and 1 of 6 against Champions League clubs.
+- The five dropped leads cost 12 points over 219 minutes of normal time spent in front.
+- The 46-50' cluster has not recurred since 31 October. Goals conceded after 75' fell from 50% to 37% of the total.
+- Since 29 November Roma have not led in a match: 1 goal scored, 6 conceded in four games.
+
+The sections below are the 3 November version, kept for the match-level detail. Their totals are superseded by the figures above.
+
+---
+
+Data runs to 3 Nov 2026: 14 matches (10 in Serie A, 4 in the Champions League). The data is in `goals_conceded.csv` and the goal-timing counts come from `analyze.py`.
 Minutes come from match reports and live blogs. Where sources gave different minutes (±1′), I kept the most common one. The Man United result is from live blogs on the same night.
 
 ## 1. The four matches in scope

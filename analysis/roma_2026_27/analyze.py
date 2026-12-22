@@ -12,7 +12,3 @@ for r in rows:
     a,o=map(int,r['score_before_roma_first'].split('-'))
     st['leading' if a>o else 'level' if a==o else 'trailing']+=1
 print('game state when conceded:',dict(st))
-for gk in ['Svilar','Gollini','Vasquez']: print(gk, sum(r['roma_gk']==gk for r in rows))
-late_pre=sum(int(r['minute'])>75 and r['date']<'2026-10-11' for r in rows)
-late_post=sum(int(r['minute'])>75 and r['date']>='2026-10-11' for r in rows)
-print('76+ goals before 11 Oct (6 games):',late_pre,' from 11 Oct (8 games):',late_post)

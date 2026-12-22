@@ -1,0 +1,78 @@
+<title>Roma's lead problem</title>
+<meta name="claude:search" content="A data feature on AS Roma's 2026/27 season up to 19 December: matches where Roma led and failed to win, with match timelines, a season strip and a chart of when goals were conceded.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;600&display=swap">
+<style>
+/* single reading column, wide graphics break out to 900px */
+:root{--bg:#fff;--fg:#17141a;--mute:#66606c;--line:#e4e1e7;--card:#f6f5f8;--up:#b3263e;--down:#2a78d6;--soft:#a9a4b0;--on:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#191919;--fg:#f2f0f4;--mute:#aaa4b0;--line:#37343b;--card:#222125;--up:#e0526a;--down:#3987e5;--soft:#6f6a76;--on:#111;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#191919;--fg:#f2f0f4;--mute:#aaa4b0;--line:#37343b;--card:#222125;--up:#e0526a;--down:#3987e5;--soft:#6f6a76;--on:#111;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 56px}
+main{max-width:900px;margin:0 auto}p,ul.notes{max-width:68ch}
+h1,h2,h3,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(40px,8vw,76px);margin:0 0 16px}h2{font-size:34px;margin:56px 0 8px}h3{font-size:22px;margin:0}
+.meta{color:var(--mute);font-size:13px;margin:4px 0}.lede{font-size:19px}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.split>div{background:var(--card);padding:20px;min-width:0}.big{font-size:72px}
+.sq{display:flex;flex-wrap:wrap;gap:4px}.sq i{width:30px;height:30px;display:grid;place-items:center;font:600 13px Inter,sans-serif;border-radius:3px}
+i.held,li.held{background:var(--up);color:var(--on)}i.lost,li.lost{background:var(--down);color:var(--on)}li.none{border:1px solid var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+article{background:var(--card);padding:16px;min-width:0}article header{display:flex;justify-content:space-between;gap:8px}article header b{font:800 24px "Barlow Condensed",sans-serif;white-space:nowrap}article p{margin:4px 0}
+svg{width:100%;height:auto;display:block}svg text{fill:var(--mute);font:12px Inter,sans-serif}
+.grid{stroke:var(--line)}.zero{stroke:var(--mute)}.step{stroke:var(--fg);stroke-width:2}
+rect.up,circle.up{fill:var(--up)}rect.down,circle.down{fill:var(--down)}rect.soft{fill:var(--soft)}.fill{opacity:.28}circle{stroke:var(--card);stroke-width:2}
+ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:4px}
+ol li{padding:6px;border-radius:3px;min-width:0;display:flex;flex-direction:column;line-height:1.3}ol span{font-size:11px;overflow-wrap:anywhere}ol em{font-style:normal;font-weight:600;font-size:13px;margin-top:auto}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute)}.key s{text-decoration:none;display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+a{color:inherit}
+</style>
+<main>
+<p class="meta">AS Roma 2026/27 · all {{of}} Serie A and Champions League matches to 19 December</p>
+<h1>Ten leads, ten wins. Six leads, one win.</h1>
+<p class="lede">Roma close out matches perfectly against clubs outside the Champions League. Put a Champions League club in front of them and the same lead almost never survives.</p>
+<div class="split">
+<div><p class="meta">Led against a non-Champions League side</p><div class="big">{{rest_won}}/{{rest}}</div><p class="meta">won</p><div class="sq">{{rest_sq}}</div></div>
+<div><p class="meta">Led against a Champions League club</p><div class="big">{{elite_won}}/{{elite}}</div><p class="meta">won, and that one was Slovan Bratislava</p><div class="sq">{{elite_sq}}</div></div>
+</div>
+<p>The {{blown}} leads that got away cost {{dropped}} points. Across those five matches Roma were in front for {{lead_minutes}} minutes of normal time and won none of them. Cagliari and Parma also pulled level, but Roma went back ahead and won.</p>
+
+<h2>Five matches, five ways to let go</h2>
+<p>Each line is the goal difference from Roma's side. Above zero, Roma are winning.</p>
+<div class="key"><span><s style="background:var(--up)"></s>Roma goal, Roma ahead</span><span><s style="background:var(--down)"></s>Opponent goal, Roma behind</span></div>
+<div class="cards">{{cards}}</div>
+<p>Three of these were two-goal leads or became one: 2–0 against Inter, 3–1 against Real Madrid, 2–0 at Manchester United. Real scored three times from the 82nd minute. United turned 1–2 into 3–2 between the 83rd and 86th.</p>
+
+<h2>The minutes after half-time</h2>
+<p>{{after_ht}} of the {{conceded}} goals Roma have conceded ({{ht_pct}}%) arrived between the 46th and 50th minute. An even spread would put about one or two there.</p>
+<div class="scroll"><div style="min-width:520px">{{hist}}</div></div>
+<p class="meta">Goals conceded per five minutes. Stoppage time is counted in the last band of its half.</p>
+<p>After the Inter draw, coach Gian Piero Gasperini said it was the third time it had happened. It happened twice more before October was out. It has not happened since.</p>
+
+<h2>Then the story changed</h2>
+<p>Since the 4–0 against Monza on 29 November, Roma have not led for a minute. Four matches brought {{last4_gf}} goal and {{last4_ga}} conceded, with three straight Serie A defeats. A side that could not keep leads has stopped getting them.</p>
+<ol>{{ribbon}}</ol>
+<div class="key"><span><s style="background:var(--up)"></s>Led and won</span><span><s style="background:var(--down)"></s>Led, did not win</span><span><s style="border:1px solid var(--soft)"></s>Never led</span></div>
+
+<h2>What holds up, and what does not</h2>
+<div class="scroll"><table>
+<tr><th>Claim</th><th>Verdict</th><th>Why</th></tr>
+<tr><td>Leads vanish against stronger clubs</td><td><b>Strongest finding</b></td><td>The split above is stark, but it rests on 16 matches and stronger clubs score more against everyone.</td></tr>
+<tr><td>Roma switch off after half-time</td><td><b>Real, then quiet</b></td><td>Five cases by 31 October, none in the nine matches after.</td></tr>
+<tr><td>Set pieces and crosses hurt late</td><td><b>Supported in two matches</b></td><td>Real Madrid's late goals followed Arda Güler deliveries. United's equaliser followed a missed clearance from a cross.</td></tr>
+<tr><td>Tired legs cause late collapses</td><td><b>Weaker than it looked</b></td><td>On 3 November half of all goals conceded came after the 75th minute. Now it is {{late_pct}}% ({{late}} of {{conceded}}). The Fenerbahçe and Inter slips came after five days' rest.</td></tr>
+<tr><td>Changing the back line causes it</td><td><b>Unproven</b></td><td>Defenders were replaced before the three biggest collapses, but substitutions and fatigue cannot be separated here.</td></tr>
+</table></div>
+
+<h2>Questions for Roma</h2>
+<ul class="notes">
+<li>At 2–0 or 3–1 against an elite side, what is the instruction: keep pressing man to man, or drop off?</li>
+<li>Who organises corners late on when Mancini and Hermoso are off?</li>
+<li>Were the early second-half goals fixed on the training ground, or did the opposition change?</li>
+<li>With one goal in four matches, is the priority now defending leads or creating them?</li>
+</ul>
+
+<h2>How this was built</h2>
+<p class="meta">Results and goal minutes come from match reports and live blogs found by web search; direct access to the sites was blocked, and no single official feed was checked. Minutes can differ by one between outlets. The points from these results match published totals: 33 in Serie A, 6 in the Champions League. "Champions League club" means a team in this season's competition. Stoppage-time minutes are not counted in the minutes-in-front figures.</p>
+<p class="meta">Main sources: <a href="https://football-italia.net/gasperini-roma-outclassed-real-madrid-regret/">Football Italia on Real Madrid</a> · <a href="https://www.goal.com/en/lists/manchester-united-roma-3-2-live-cunha-scores-twice-in-three-minutes/blt8ae4230f505f638b">Goal at Manchester United</a> · <a href="https://www.sofascore.com/news/as-roma-vs-inter-kones-brace-meets-lautaros-late-reply-in-serie-a-draw">Sofascore on Inter</a> · <a href="https://www.espn.com/soccer/match/_/gameId/401915374/as-roma-paris-saint-germain">ESPN on PSG</a> · <a href="https://en.tempo.co/read/2119364/fenerbahce-hold-as-roma-to-1-1-draw-in-champions-league-opener">Tempo on Fenerbahçe</a> · <a href="https://www.tuttosport.com/news/calcio/serie-a/roma/2026/09/19-151350796/un_po_presuntuoso_la_terza_volta_gasperini_accende_lallarme_dopo_roma-inter">Tuttosport on Gasperini</a> · <a href="https://football-italia.net/serie-a-roma-0-3-juventus-giallorossi-crisis/">Football Italia on Juventus</a></p>
+</main>
